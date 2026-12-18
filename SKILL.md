@@ -1,54 +1,54 @@
 ---
 name: shopee-tiktok-profit-optimizer
-description: Calculates Shopee & TikTok Shop Vietnam net profit, marketplace fees (Payment, Fixed, Freeship Xtra, Voucher Xtra, PiShip, Commission, Transaction, Affiliate, SFP), Vietnam tax withholding (VAT/PIT for household sellers and VAT/CIT for corporate), break-even ROAS, target margin pricing, and batch SKU profitability audits from CSV. Use when analyzing Vietnam e-commerce unit economics, pricing SKUs, simulating ROAS sensitivity, or auditing loss-making and high-return-risk products.
+description: Tính lợi nhuận ròng Shopee & TikTok Shop Việt Nam, phí sàn (Phí thanh toán, Phí cố định, Freeship Xtra, Voucher Xtra, PiShip, Hoa hồng, Giao dịch, Affiliate, SFP), thuế khấu trừ Việt Nam (GTGT/TNCN hộ kinh doanh và GTGT/TNDN doanh nghiệp), ROAS hòa vốn, giá bán mục tiêu và kiểm toán lợi nhuận SKU hàng loạt từ CSV. Sử dụng khi phân tích kinh tế đơn vị thương mại điện tử Việt Nam, định giá SKU, mô phỏng độ nhạy ROAS hoặc kiểm toán sản phẩm lỗ và hoàn hàng cao.
 ---
 
-# Shopee & TikTok Shop Vietnam Profit Optimizer
+# Tối ưu Lợi nhuận Shopee & TikTok Shop Việt Nam
 
-Use this skill to compute accurate per-order unit economics, Vietnam marketplace fees, tax obligations, break-even ROAS (`ROAS hoa von`), target margin pricing, and batch SKU profitability audits for Shopee (Mall & Non-Mall) and TikTok Shop Vietnam.
+Sử dụng skill này để tính toán chính xác kinh tế đơn vị trên từng đơn hàng, phí sàn thương mại điện tử Việt Nam, nghĩa vụ thuế, ROAS hòa vốn, giá bán theo biên lợi nhuận mục tiêu và kiểm toán lợi nhuận hàng loạt theo SKU cho Shopee (Mall & Thường) và TikTok Shop Việt Nam.
 
-## When to Activate
+## Khi nào kích hoạt
 
-- Auditing a catalog of Shopee or TikTok Shop Vietnam SKUs from CSV for net profit, margin, and return risk.
-- Calculating break-even ROAS (`ROAS hoa von`) or target ROAS for Shopee Ads / TikTok GMV Max.
-- Simulating selling price adjustments (`-10%` to `+10%`) and ad efficiency scenarios.
-- Comparing household/individual seller tax withholding (`1.0% VAT + 0.5% PIT` or `1.5% VAT + 1.0% PIT`) against corporate VAT/CIT (`20%`).
+- Kiểm toán danh mục SKU Shopee hoặc TikTok Shop Việt Nam từ file CSV về lợi nhuận ròng, biên lợi nhuận và rủi ro hoàn hàng.
+- Tính ROAS hòa vốn hoặc ROAS mục tiêu cho chiến dịch Shopee Ads / TikTok GMV Max.
+- Mô phỏng điều chỉnh giá bán (`-10%` đến `+10%`) và các kịch bản hiệu suất quảng cáo.
+- So sánh chế độ thuế hộ/cá nhân kinh doanh (`1,0% GTGT + 0,5% TNCN` hoặc `1,5% GTGT + 1,0% TNCN`) với chế độ doanh nghiệp GTGT/TNDN (`20%`).
 
-## Core References
+## Tài liệu tham khảo cốt lõi
 
-- Fee and tax schedule: `references/shopee-tiktok-fee-schedule-vn.md`
-- Mathematical model and ROAS formulas: `references/break-even-roas-formula.md`
-- Sample SKU CSV and HTML report template: `templates/sample_skus.csv`, `templates/profit-report-template.html`
+- Biểu phí và thuế: `references/shopee-tiktok-fee-schedule-vn.md`
+- Mô hình toán học và công thức ROAS: `references/break-even-roas-formula.md`
+- CSV mẫu và mẫu báo cáo HTML: `templates/sample_skus.csv`, `templates/profit-report-template.html`
 
-## Workflows
+## Quy trình thực hiện
 
-### 1. Batch SKU Profit, Fee & Tax Calculation (Python 3.12+)
+### 1. Tính lợi nhuận, phí sàn và thuế SKU hàng loạt (Python 3.12+)
 
-Run `scripts/profit_calculator.py` on a CSV file:
+Chạy `scripts/profit_calculator.py` trên file CSV:
 
 ```bash
 python scripts/profit_calculator.py --input templates/sample_skus.csv --format table --target-margin 0.15
 ```
 
-Supported `--format` values: `table`, `json`, `csv`, `html` (use `--output report.html` to save).
+Các giá trị `--format` được hỗ trợ: `table`, `json`, `csv`, `html` (dùng `--output report.html` để lưu file).
 
-### 2. Pricing & ROAS Sensitivity Simulation (Node.js v26+ TypeScript)
+### 2. Mô phỏng giá bán và độ nhạy ROAS (Node.js v26+ TypeScript)
 
-Run `scripts/roas_simulator.ts` directly with Node.js v26 native TypeScript execution:
+Chạy trực tiếp `scripts/roas_simulator.ts` bằng Node.js v26 hỗ trợ TypeScript gốc:
 
 ```bash
 node scripts/roas_simulator.ts --platform shopee --shop-type non_mall --price 289000 --cogs 115000 --freeship-xtra --voucher-xtra --piship 1620
 ```
 
-### 3. Loss-Making & High-Return-Risk SKU Audit (Node.js v26+)
+### 3. Kiểm toán SKU lỗ và rủi ro hoàn hàng cao (Node.js v26+)
 
-Run `scripts/sku_auditor.js` to flag `LOSS_MAKING`, `HIGH_RETURN_RISK`, `LOW_MARGIN`, and `AD_BURN_RISK` items:
+Chạy `scripts/sku_auditor.js` để gắn cờ các mặt hàng `LOSS_MAKING`, `HIGH_RETURN_RISK`, `LOW_MARGIN` và `AD_BURN_RISK`:
 
 ```bash
 node scripts/sku_auditor.js --input templates/sample_skus.csv --max-return-rate 0.10 --min-margin 5.0
 ```
 
-### 4. Combined Shell Runners
+### 4. Script chạy kết hợp theo hệ điều hành
 
 - POSIX / macOS / Linux / Git Bash: `bash scripts/run_profit_audit.sh templates/sample_skus.csv table 0.15`
 - Windows PowerShell: `.\scripts\Invoke-ProfitAudit.ps1 -InputCsv .\templates\sample_skus.csv -Format table -TargetMargin 0.15`

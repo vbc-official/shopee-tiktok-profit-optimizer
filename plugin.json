@@ -1,8 +1,9 @@
 {
   "name": "shopee-tiktok-profit-optimizer",
+  "displayName": "Tối ưu Lợi nhuận Shopee & TikTok Shop Việt Nam",
   "version": "1.0.0",
-  "description": "Zero-dependency Shopee & TikTok Shop Vietnam net profit, marketplace fee, tax withholding, break-even ROAS, and batch SKU profitability calculator.",
-  "author": "VBC",
+  "description": "Tính phí sàn Shopee & TikTok Shop Việt Nam 2025/2026, thuế hộ kinh doanh (1,5%/2,5%) hoặc doanh nghiệp, tỷ lệ hoàn hàng, lợi nhuận ròng từng SKU và ROAS hòa vốn.",
+  "author": "Cộng đồng Doanh nghiệp Việt Nam (VBC)",
   "license": "MIT",
   "repository": "https://github.com/vbc-official/shopee-tiktok-profit-optimizer",
   "keywords": [
