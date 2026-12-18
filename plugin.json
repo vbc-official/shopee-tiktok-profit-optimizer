@@ -1,0 +1,21 @@
+{
+  "name": "shopee-tiktok-profit-optimizer",
+  "version": "1.0.0",
+  "description": "Zero-dependency Shopee & TikTok Shop Vietnam net profit, marketplace fee, tax withholding, break-even ROAS, and batch SKU profitability calculator.",
+  "author": "VBC",
+  "license": "MIT",
+  "repository": "https://github.com/vbc-official/shopee-tiktok-profit-optimizer",
+  "keywords": [
+    "shopee",
+    "tiktok-shop",
+    "vietnam",
+    "ecommerce",
+    "profit-calculator",
+    "roas",
+    "tax",
+    "sku-audit"
+  ],
+  "skills": [
+    "skills/shopee-tiktok-profit-optimizer"
+  ]
+}

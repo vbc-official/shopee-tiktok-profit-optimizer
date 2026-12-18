@@ -1,0 +1,7 @@
+sku,name,platform,shop_type,tax_mode,selling_price,seller_voucher,cogs,packaging_cost,return_rate,ad_spend_per_order,freeship_xtra,voucher_xtra,piship_fee,affiliate_rate,sfp_enabled,fixed_fee_rate,payment_fee_rate,vat_rate,pit_rate
+SKU-001,Ao so mi lua mau,shopee,non_mall,household_goods,289000,10000,115000,6500,0.04,25000,1,1,1620,0.00,0,,,,
+SKU-002,Vay midi xep ly,shopee,mall,household_goods,420000,20000,165000,8000,0.12,45000,1,1,1620,0.00,0,,,,
+SKU-003,Serum duong am B5,tiktok,non_mall,household_goods,350000,15000,110000,7000,0.05,30000,0,0,0,0.10,1,,,,
+SKU-004,Op lung silicon trong,shopee,non_mall,household_goods,39000,0,18000,5000,0.06,12000,1,1,1620,0.00,0,,,,
+SKU-005,Ao khoac gio 2 lop,tiktok,non_mall,household_goods,299000,10000,145000,9000,0.18,55000,0,0,0,0.12,1,,,,
+SKU-006,Bo chan ga cotton,shopee,mall,corporate,680000,30000,310000,15000,0.03,60000,1,0,1620,0.00,0,0.055,,0.08,
